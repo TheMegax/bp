@@ -3,21 +3,21 @@
 namespace BPCalculator
 {
     // BP categories
+    // ReSharper disable once InconsistentNaming
     public enum BPCategory
     {
         [Display(Name="Low Blood Pressure")] Low,
         [Display(Name="Ideal Blood Pressure")]  Ideal,
         [Display(Name="Pre-High Blood Pressure")] PreHigh,
-        [Display(Name ="High Blood Pressure")]  High,
-        [Display(Name = "Error")]  Error
+        [Display(Name ="High Blood Pressure")]  High
     }
 
     public class BloodPressure
     {
-        public const int SystolicMin = 70;
-        public const int SystolicMax = 190;
-        public const int DiastolicMin = 40;
-        public const int DiastolicMax = 100;
+        private const int SystolicMin = 70;
+        private const int SystolicMax = 190;
+        private const int DiastolicMin = 40;
+        private const int DiastolicMax = 100;
 
         [Range(SystolicMin, SystolicMax, ErrorMessage = "Invalid Systolic Value (Must be greater than {1} and less than {2})")]
         public int Systolic { get; set; }                       // mmHG
@@ -30,28 +30,13 @@ namespace BPCalculator
         {
             get
             {
-                BPCategory categ;
-                if (Systolic < 90 || Diastolic < 60)
+                var categ = Systolic switch
                 {
-                    categ = BPCategory.Low;
-                }
-                else if (Systolic < 120 && Diastolic < 80)
-                {
-                    categ = BPCategory.Ideal;
-                }
-                else if (Systolic < 140 || Diastolic < 90)
-                {
-                    categ = BPCategory.PreHigh;
-                }
-                else if (Systolic >= 140 || Diastolic >= 90)
-                {
-                    categ = BPCategory.High;
-                }
-                else
-                {
-                    // Shouldn't happen!
-                    categ = BPCategory.Error;
-                }
+                    < 90 when Diastolic < 60 => BPCategory.Low,
+                    < 120 when Diastolic < 80 => BPCategory.Ideal,
+                    < 140 when Diastolic < 90 => BPCategory.PreHigh,
+                    _ => BPCategory.High
+                };
                 return categ;
             }
         }
