@@ -1,6 +1,4 @@
-﻿using System;
-using System.ComponentModel.DataAnnotations;
-using System.Diagnostics;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace BPCalculator
 {
@@ -10,8 +8,9 @@ namespace BPCalculator
         [Display(Name="Low Blood Pressure")] Low,
         [Display(Name="Ideal Blood Pressure")]  Ideal,
         [Display(Name="Pre-High Blood Pressure")] PreHigh,
-        [Display(Name ="High Blood Pressure")]  High
-    };
+        [Display(Name ="High Blood Pressure")]  High,
+        [Display(Name = "Error")]  Error
+    }
 
     public class BloodPressure
     {
@@ -32,11 +31,15 @@ namespace BPCalculator
             get
             {
                 BPCategory categ;
-                if (Systolic is > 90 and < 120 && Diastolic is > 60 and < 80)
+                if (Systolic < 90 || Diastolic < 60)
+                {
+                    categ = BPCategory.Low;
+                }
+                else if (Systolic < 120 && Diastolic < 80)
                 {
                     categ = BPCategory.Ideal;
                 }
-                else if (Systolic is >= 120 and < 140 && Diastolic is >= 80 and < 90)
+                else if (Systolic < 140 || Diastolic < 90)
                 {
                     categ = BPCategory.PreHigh;
                 }
@@ -44,17 +47,19 @@ namespace BPCalculator
                 {
                     categ = BPCategory.High;
                 }
-                else if (Systolic < 90 || Diastolic < 60)
-                {
-                    categ = BPCategory.Low;
-                }
                 else
                 {
                     // Shouldn't happen!
-                    categ = BPCategory.Ideal;
+                    categ = BPCategory.Error;
                 }
                 return categ;
             }
+        }
+
+        public void CalcReset()
+        {
+            Systolic = 0;
+            Diastolic = 0;
         }
     }
 }

@@ -26,5 +26,12 @@ namespace BPCalculator.Pages
             }
             return Page();
         }
+        
+        public IActionResult OnPostReset()
+        {
+            BP.CalcReset();
+            ModelState.Clear();
+            return Page();
+        }
     }
 }

@@ -5,8 +5,8 @@ name: Build and deploy ASP.Net Core app to Azure Web App - bpcalculator
 
 on:
   push:
-    branches:
-      - 'master'
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 jobs:
@@ -25,6 +25,17 @@ jobs:
 
       - name: Build with dotnet
         run: dotnet build --configuration Release
+        
+      - name: Run unit tests
+        run: dotnet test UnitTest/UnitTest.csproj --collect "Code coverage" -l:trx
+
+      - name: Publish Unit Test Results
+        uses: dorny/test-reporter@v3
+        with:
+          artifact: ''
+          name: MS Tests
+          path: '**.trx'
+          reporter: 'dotnet-trx'
 
       - name: dotnet publish
         run: dotnet publish -c Release -o "${{env.DOTNET_ROOT}}/myapp"
