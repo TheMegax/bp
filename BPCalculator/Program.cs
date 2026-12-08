@@ -1,7 +1,7 @@
+using Azure.Monitor.OpenTelemetry.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using OpenTelemetry;
 using OpenTelemetry.Metrics;
 using OpenTelemetry.Trace;
 
@@ -31,7 +31,7 @@ namespace BPCalculator
                             .AddHttpClientInstrumentation()
                             .AddRuntimeInstrumentation())
                         .WithLogging()
-                        .UseOtlpExporter();
+                        .UseAzureMonitor();
                 });
             return hostBuilder;
         }
