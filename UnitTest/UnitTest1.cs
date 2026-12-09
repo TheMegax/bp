@@ -1,5 +1,4 @@
 using BPCalculator;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace UnitTest;
 
